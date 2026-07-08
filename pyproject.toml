@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hugostrange"
+version = "0.1.0"
+description = "Parametric 3D scene reconstruction from 2D architectural drafts, path-traced via headless Blender/Cycles, editable through an MCP server."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Cyrus Kakkar", email = "cyruskakkar@gmail.com" }]
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "shapely>=2.0",
+    "scipy>=1.11", # trimesh mesh-processing ops (connected components etc.)
+    "trimesh>=4.4",
+    "manifold3d>=2.5", # boolean engine for opening cuts
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+# PDF ingestion (Phase 1)
+pdf = ["pypdfium2>=4.28"]
+# OCR for room labels / material call-outs (PaddleOCR > Tesseract on CAD text)
+ocr = ["paddleocr>=2.7", "paddlepaddle>=2.6"]
+# Segmentation model runtime (SAM2 fine-tune / U-Net). SAM2 itself installs from
+# the facebookresearch/sam2 repo; see src/hugostrange/segmentation/sam2_backend.py.
+ml = ["torch>=2.3", "opencv-python-headless>=4.9"]
+# Supabase-backed render job queue worker
+jobs = ["supabase>=2.4"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+]
+
+[project.scripts]
+hugostrange = "hugostrange.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hugostrange"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+# The repo-root supabase/ dir (SQL migrations, Supabase CLI layout) must not
+# shadow the supabase client package as an implicit namespace package.
+namespace_packages = false
+strict_optional = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "trimesh.*",
+    "shapely.*",
+    "supabase",
+    "supabase.*",
+    "pypdfium2.*",
+    "paddleocr.*",
+    "PIL.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

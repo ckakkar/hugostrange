@@ -1,0 +1,59 @@
+{
+  "image_size_px": [1000, 800],
+  "mm_per_px": 10.0,
+  "rooms": [
+    {
+      "polygon_px": [[60, 60], [540, 60], [540, 392], [60, 392]]
+    },
+    {
+      "polygon_px": [[560, 60], [940, 60], [940, 392], [560, 392]]
+    },
+    {
+      "polygon_px": [[60, 408], [540, 408], [540, 740], [60, 740]]
+    },
+    {
+      "polygon_px": [[560, 408], [775, 408], [775, 740], [560, 740]]
+    },
+    {
+      "polygon_px": [[785, 408], [940, 408], [940, 740], [785, 740]]
+    }
+  ],
+  "walls": [
+    {
+      "centerline_px": [[50, 50], [950, 50], [950, 750], [50, 750], [50, 50]],
+      "thickness_px": 20.0
+    },
+    {
+      "centerline_px": [[550, 50], [550, 750]],
+      "thickness_px": 15.0
+    },
+    {
+      "centerline_px": [[50, 400], [950, 400]],
+      "thickness_px": 15.0
+    },
+    {
+      "centerline_px": [[780, 400], [780, 750]],
+      "thickness_px": 10.0
+    }
+  ],
+  "openings": [
+    { "kind": "door", "wall_index": 0, "offset_px": 3050.0, "width_px": 100.0, "swing": "right_in" },
+    { "kind": "door", "wall_index": 2, "offset_px": 100.0, "width_px": 90.0, "swing": "left_in" },
+    { "kind": "door", "wall_index": 2, "offset_px": 600.0, "width_px": 90.0, "swing": "left_in" },
+    { "kind": "door", "wall_index": 1, "offset_px": 170.0, "width_px": 90.0, "swing": "right_in" },
+    { "kind": "door", "wall_index": 3, "offset_px": 100.0, "width_px": 75.0, "swing": "left_in" },
+    { "kind": "window", "wall_index": 0, "offset_px": 250.0, "width_px": 150.0 },
+    { "kind": "window", "wall_index": 0, "offset_px": 700.0, "width_px": 120.0 },
+    { "kind": "window", "wall_index": 0, "offset_px": 1050.0, "width_px": 120.0 },
+    { "kind": "window", "wall_index": 0, "offset_px": 1450.0, "width_px": 60.0 },
+    { "kind": "window", "wall_index": 0, "offset_px": 1890.0, "width_px": 120.0 },
+    { "kind": "window", "wall_index": 0, "offset_px": 2250.0, "width_px": 150.0 }
+  ],
+  "texts": [
+    { "text": "LIVING", "position_px": [300, 225] },
+    { "text": "KITCHEN", "position_px": [750, 225] },
+    { "text": "BED ROOM", "position_px": [300, 575] },
+    { "text": "STUDY", "position_px": [670, 575] },
+    { "text": "BATH", "position_px": [860, 575] }
+  ]
+}
